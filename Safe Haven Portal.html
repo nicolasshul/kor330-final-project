@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Haven Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm public-service portal, clear and official-feeling but plainly fictional
+   IDEA: a city safety bulletin board — two big notice panels, then a row of service signs
+   PICTURE: blue weather panel + navy alert panel full-bleed, plus an illustrated visitor card
+   COLOUR and TYPE: royal blue #2a62c8, navy #24305e, accent pills; Noto Sans 500/800
+   LAYOUT: utility pills, logo + nav, split hero band, quick menu row with side card, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1424);--ink:light-dark(#1d2433,#e8ecf6);--muted:light-dark(#5b6478,#a7b0c4);
+  --line:light-dark(#e3e7ef,#262e45);--strip:light-dark(#eef1f6,#161c30);
+  --blue:#2a62c8;--blue2:light-dark(#3a72d8,#3568c9);--navy:#24305e;--navy2:#1c2650;
+  --pill-blue:#2a62c8;--pill-navy:#22306a;--pill-purple:#5b3fb4;
+  --card:light-dark(#e4f0fa,#1a2440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+
+.strip{background:var(--strip);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.strip .wrap{display:flex;gap:10px;align-items:center;min-height:40px}
+.strip svg{flex:none}
+
+header .top{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-top:18px}
+.pill{border:0;border-radius:999px;padding:8px 22px;font-weight:500;font-size:15px;color:#fff;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.p1{background:var(--pill-blue)}.p2{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.p3{background:var(--pill-navy)}.p4{background:#2f6fd6}.p5{background:var(--pill-purple)}
+.lang{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;min-height:40px}
+.lang select{border:0;background:transparent;color:var(--ink);font:500 15px "Noto Sans",sans-serif;min-height:30px}
+.help{width:30px;height:30px;border-radius:50%;border:0;background:var(--pill-purple);color:#fff;font-weight:700}
+
+header .main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 30px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:28px;letter-spacing:-.3px}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 34px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:800;font-size:clamp(15px,1.5vw,19px);padding:6px 0;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--blue)}
+
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:#fff}
+.panel{padding:clamp(28px,4vw,64px) clamp(20px,3vw,50px) clamp(32px,5vw,90px)}
+.wx{background:var(--blue)}.al{background:var(--navy)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px dashed rgba(255,255,255,.35);margin-bottom:30px}
+.ph h2{margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:500;line-height:1.05}
+.circ{width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;display:grid;place-items:center}
+.now{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;margin-bottom:28px}
+.place{display:flex;align-items:center;gap:14px;font-size:clamp(26px,3vw,40px);font-weight:500}
+.more{background:#121a33;color:#fff;border:0;border-radius:999px;font-size:14px;padding:4px 14px;min-height:30px}
+.temp{display:flex;align-items:center;gap:16px;font-size:clamp(44px,5vw,64px);font-weight:500;line-height:1}
+.wicon{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tip{background:var(--blue2);border:0;color:#fff;border-radius:10px;padding:18px 14px;display:flex;align-items:center;gap:14px;text-align:center;font-weight:500;font-size:17px;line-height:1.35;min-height:96px}
+.tip .ic{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.tip span{flex:1}
+.alert time{display:block;font-size:19px}
+.alert p{margin:6px 0 0;font-size:clamp(16px,1.5vw,19px);line-height:1.6;text-align:justify}
+.alert .tr{margin-top:20px;opacity:.85}
+.dots{display:flex;gap:8px;margin-top:24px}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0}
+.dots button[aria-current=true]{background:#fff}
+
+.quick{padding:clamp(28px,4vw,48px) 0 clamp(36px,5vw,70px)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:30px;align-items:start}
+.quick h2{margin:0 0 30px;font-size:clamp(26px,2.6vw,34px);font-weight:800;color:light-dark(#2c3550,#dfe5f3)}
+.qrow{display:flex;flex-wrap:wrap}
+.q{background:none;border:0;color:var(--ink);padding:10px 26px;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:19px;line-height:1.3;font-weight:500;text-align:center;position:relative;width:220px}
+.q+.q::before{content:"";position:absolute;left:0;top:24px;height:80px;border-left:2px dashed var(--line)}
+.q:hover svg{transform:translateY(-3px)}
+.q svg{transition:transform .2s}
+.visit{background:var(--card);border-radius:16px;padding:24px 22px 0;overflow:hidden;text-decoration:none;display:block;border:0;width:100%;text-align:left;color:inherit}
+.visit h3{margin:0;color:#2a62c8;font-size:clamp(26px,2.6vw,34px);line-height:1.2;font-weight:700}
+.visit svg{display:block;width:100%;height:auto}
+
+footer{background:#2a2f3b;color:#c9cfdb;font-size:14px}
+footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer b{color:#fff}
+
+dialog{border:0;border-radius:14px;padding:0;max-width:min(560px,92vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,30,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;background:var(--navy);color:#fff}
+.dh h3{margin:0;font-size:20px}
+.dh button{background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px}
+.db{padding:18px 22px 24px}
+.db ul{margin:0;padding-left:20px}.db li{margin:6px 0}
+.db table{width:100%;border-collapse:collapse}.db td{padding:8px 4px;border-bottom:1px solid var(--line)}.db td:last-child{text-align:right;white-space:nowrap}
+
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.qgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .tips{grid-template-columns:minmax(0,1fr)}.tip{min-height:72px;text-align:left}
+  .q{width:50%;padding:10px}.q::before{display:none}
+  .logo{font-size:22px}header .top{justify-content:flex-start}
+  .pill{padding:6px 14px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.q svg{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#2a62c8" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="#2a62c8" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <span>Demo website for the fictional city of Meridian Bay. Not an official government service.</span>
+</div></div>
+
+<header class="wrap">
+  <div class="top">
+    <a class="pill p1" href="#" data-open="location">LOCATION</a>
+    <a class="pill p2" href="#" data-open="links">USEFUL LINKS</a>
+    <a class="pill p3" href="#" data-open="notices">NOTICES</a>
+    <a class="pill p4" href="#" data-open="archive">ARCHIVE</a>
+    <button class="pill p5" id="langBtn" type="button">ESP</button>
+    <label class="lang"><span class="sr" hidden>Language</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <select id="lang" aria-label="Select language"><option>SELECT LANGUAGE</option><option>English</option><option>Español</option><option>Français</option><option>Deutsch</option></select>
+      <button class="help" type="button" data-open="help" aria-label="Help">?</button>
+    </label>
+  </div>
+  <div class="main">
+    <a class="logo" href="#">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 39 9v12c0 11-7.5 17.5-17 20C12.5 38.5 5 32 5 21V9z" fill="#2a62c8"/><path d="M22 3 39 9v12c0 11-7.5 17.5-17 20z" fill="#24305e"/><path d="M14 22l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SAFE HAVEN
+    </a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#" data-open="map">FACILITY INFORMATION MAP</a></li>
+      <li><a href="#" data-open="guide">SAFETY GUIDELINES</a></li>
+      <li><a href="#alerts">EMERGENCY ALERTS</a></li>
+      <li><a href="#weather">WEATHER INFORMATION</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="panel wx" id="weather">
+    <div class="ph"><h2>WEATHER INFORMATION</h2></div>
+    <div class="now">
+      <div class="place">Harbor District <button class="more" type="button" data-open="forecast">more</button></div>
+      <div class="temp"><span id="temp">8°C</span>
+        <span class="wicon" aria-label="Rain with sun"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="21" cy="11" r="5" fill="none" stroke="#2a62c8" stroke-width="2"/><path d="M21 2v2M28 5l-1.5 1.5M31 11h-2M14 5l1.5 1.5" stroke="#2a62c8" stroke-width="2" stroke-linecap="round"/><path d="M9 22h15a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 9 22z" fill="#fff" stroke="#2a62c8" stroke-width="2"/><path d="M11 25l-2 4M16 25l-2 4M21 25l-2 4" stroke="#2a62c8" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </div>
+    </div>
+    <div class="tips">
+      <button class="tip" type="button" data-open="rain"><span class="ic"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#24305e" stroke-width="1.8"><path d="M8 12h15a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1A3.5 3.5 0 0 0 8 12z"/><path d="M4 26c3-2 5 2 8 0s5 2 8 0 5 2 8 0M7 20h20v6M12 20v-4h10v4"/></svg></span><span>When heavy rain occurs →</span></button>
+      <button class="tip" type="button" data-open="fire"><span class="ic"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#24305e" stroke-width="1.8"><path d="M6 28 12 14l4 8 3-6 9 12z"/><path d="M17 4c3 3 1 5 3 7s3-2 3-2c2 3 1 6-1 7M9 9c2 1 1 3 2 4"/><path d="M4 28h26"/></svg></span><span>When forest fires occur →</span></button>
+      <button class="tip" type="button" data-open="guide"><span class="ic"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#24305e" stroke-width="1.8"><circle cx="11" cy="9" r="4"/><path d="M4 22a7 7 0 0 1 14 0"/><circle cx="24" cy="17" r="4"/><path d="M17 30a7 7 0 0 1 14 0"/></svg></span><span>Safety Guidelines →</span></button>
+    </div>
+  </div>
+
+  <div class="panel al" id="alerts">
+    <div class="ph"><h2>EMERGENCY ALERTS</h2>
+      <button class="circ" type="button" id="next" aria-label="Next alert"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="alert" aria-live="polite">
+      <time id="aTime"></time>
+      <p id="aText"></p>
+      <p class="tr" id="aTr"></p>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="quick wrap">
+  <div class="qgrid">
+    <div>
+      <h2>QUICK MENU SERVICE</h2>
+      <div class="qrow">
+        <button class="q" type="button" data-open="shelter"><svg width="70" height="62" viewBox="0 0 70 62" fill="none" stroke-width="2.4" stroke-linecap="round"><ellipse cx="22" cy="44" rx="16" ry="7" fill="#c9d8f2" stroke="none"/><path d="M22 46s-9-10-9-17a9 9 0 0 1 18 0c0 7-9 17-9 17z" stroke="#24305e" fill="#fff"/><circle cx="22" cy="29" r="3" stroke="#24305e"/><path d="M48 26s-7-8-7-13a7 7 0 0 1 14 0c0 5-7 13-7 13z" stroke="#2a62c8" fill="#fff"/><circle cx="48" cy="13" r="2.4" stroke="#2a62c8"/><path d="M31 46h20a6 6 0 0 0 0-12h-3" stroke="#24305e"/></svg>Shelter<br>Information</button>
+        <button class="q" type="button" data-open="firest"><svg width="70" height="62" viewBox="0 0 70 62" fill="none" stroke-width="2.4"><ellipse cx="35" cy="14" rx="10" ry="6" fill="#c9d8f2"/><rect x="12" y="18" width="46" height="34" rx="4" fill="#5d8be0" stroke="#24305e"/><path d="M12 32h46" stroke="#24305e"/><rect x="30" y="28" width="10" height="8" rx="1.5" fill="#fff" stroke="#24305e"/><path d="M27 18v-5h16v5" stroke="#24305e"/></svg>Fire Station<br>Information</button>
+        <button class="q" type="button" data-open="police"><svg width="70" height="62" viewBox="0 0 70 62" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="46" cy="36" r="14" fill="#d9e2f1" stroke="none"/><circle cx="46" cy="22" r="15" fill="#fff" stroke="#24305e"/><path d="M42 18a4 4 0 1 1 5 4c-1 .5-1 1.5-1 3M46 29v.5" stroke="#24305e"/><path d="M16 26c-3 3-2 10 5 17s14 8 17 5l2-4-6-5-4 3c-3-1-7-5-8-8l3-4-5-6z" fill="#5d8be0" stroke="#24305e" stroke-linejoin="round"/></svg>Police Station<br>Information</button>
+        <button class="q" type="button" data-open="medical"><svg width="70" height="62" viewBox="0 0 70 62" fill="none" stroke-width="2.4"><rect x="40" y="22" width="14" height="34" rx="2" fill="#c9d8f2" stroke="none"/><rect x="20" y="16" width="26" height="40" rx="2" fill="#fff" stroke="#24305e"/><path d="M33 4v10M28 9h10" stroke="#2a62c8"/><path d="M26 24h4M36 24h4M26 32h4M36 32h4M26 40h4M36 40h4" stroke="#24305e"/><path d="M30 56v-8h6v8" stroke="#24305e"/></svg>Emergency<br>Medical Center</button>
+      </div>
+    </div>
+    <button class="visit" type="button" data-open="visitor">
+      <h3>VISITOR<br>INFORMATION <svg width="130" height="14" viewBox="0 0 130 14" style="display:inline;width:130px;vertical-align:middle"><path d="M2 12h124L114 2" fill="none" stroke="#2a62c8" stroke-width="2"/></svg></h3>
+      <svg viewBox="0 0 500 190" aria-hidden="true">
+        <path d="M60 190a190 120 0 0 1 380 0z" fill="#5a9be6"/>
+        <path d="M110 190c20-40 60-30 70-60 10-20 50-10 70 0s40 40 20 60z" fill="#9ccf9a"/>
+        <path d="M320 150c20-10 50 0 60 20l5 20h-80z" fill="#9ccf9a"/>
+        <g transform="translate(70 70) rotate(-12)" fill="#fff" stroke="#9fb3cf" stroke-width="2"><path d="M0 10h70l12 4-12 4H0z"/><path d="M30 10 20-8h10l20 18M30 18l-6 14h10l14-14M2 10 0 0h8l6 10"/></g>
+        <g fill="#e9eef6" stroke="#9fb3cf" stroke-width="2"><rect x="300" y="60" width="70" height="130"/><path d="M310 75h50M310 95h50M310 115h50M310 135h50M310 155h50" stroke="#5a9be6"/><path d="M296 60l39-20 39 20"/></g>
+        <g><circle cx="240" cy="62" r="16" fill="#f1c9a5"/><path d="M224 58c0-14 32-14 32 0z" fill="#2c3550"/><path d="M220 82h40l6 108h-52z" fill="#fff" stroke="#9fb3cf" stroke-width="2"/><path d="M232 82l-10 108M252 82l14 108" stroke="#5a9be6" stroke-width="6"/><path d="M220 90l-30 -20" stroke="#f1c9a5" stroke-width="9" stroke-linecap="round"/></g>
+        <g><circle cx="420" cy="98" r="15" fill="#f1c9a5"/><path d="M404 94c2-14 30-14 32 0z" fill="#7a4a2a"/><path d="M402 116h36l8 74h-52z" fill="#3c9a5f"/><path d="M438 120l18-22" stroke="#f1c9a5" stroke-width="8" stroke-linecap="round"/><rect x="380" y="150" width="22" height="26" rx="4" fill="#e3a54a"/></g>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div><b>SAFE HAVEN</b> · Meridian Bay Office of Emergency Management (fictional)</div>
+  <div>All alerts, weather and facility data on this page are sample content.</div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dh"><h3 id="dTitle"></h3><button type="button" id="dClose" aria-label="Close">×</button></div>
+  <div class="db" id="dBody"></div>
+</dialog>
+
+<script>
+{
+const alerts=[
+  {t:"2026/11/23 21:01:15",en:"Road icing is expected due to rain tonight. Please reduce vehicle speed and keep a safe following distance, take care when walking, and watch for slippery stairs and ramps. [North Shore]",es:"Se prevé hielo en las carreteras por la lluvia de esta noche. Reduzca la velocidad, mantenga la distancia de seguridad y tenga cuidado con escaleras y rampas resbaladizas. [North Shore]"},
+  {t:"2026/11/22 07:40:02",en:"Strong wind advisory in effect until 18:00. Secure outdoor objects and avoid coastal walkways during high tide. [Harbor District]",es:"Aviso por vientos fuertes hasta las 18:00. Asegure objetos al aire libre y evite los paseos costeros durante la marea alta. [Harbor District]"},
+  {t:"2026/11/20 14:12:47",en:"Dry conditions raise wildfire risk in hillside parks. Do not burn waste outdoors and report smoke immediately. [Eastridge]",es:"Las condiciones secas aumentan el riesgo de incendios en los parques de colina. No queme residuos y reporte el humo de inmediato. [Eastridge]"}
+];
+let i=0,es=false;
+const $=id=>document.getElementById(id);
+const dots=$("dots");
+dots.innerHTML=alerts.map((a,k)=>`<button type="button" aria-label="Alert ${k+1}"></button>`).join("");
+function show(){
+  const a=alerts[i];
+  $("aTime").textContent=a.t;
+  $("aText").textContent=es?a.es:a.en;
+  $("aTr").textContent=es?a.en:a.es;
+  [...dots.children].forEach((d,k)=>d.setAttribute("aria-current",k===i));
+}
+dots.addEventListener("click",e=>{const k=[...dots.children].indexOf(e.target);if(k>-1){i=k;show()}});
+$("next").addEventListener("click",()=>{i=(i+1)%alerts.length;show()});
+$("langBtn").addEventListener("click",()=>{es=!es;$("langBtn").textContent=es?"ENG":"ESP";show()});
+show();
+
+const list=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+const tbl=r=>"<table>"+r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")+"</table>";
+const C={
+  forecast:["Harbor District forecast",tbl([["Tonight","Rain, 5°C"],["Thursday","Cloudy, 9°C"],["Friday","Sunny, 11°C"],["Saturday","Showers, 7°C"]])],
+  rain:["When heavy rain occurs",list(["Stay away from rivers, underpasses and basements.","Do not drive through flooded roads.","Keep a flashlight, water and medicine ready.","Follow evacuation orders from local officials."])],
+  fire:["When forest fires occur",list(["Leave the area early, moving away from the wind direction.","Close windows and doors; remove flammables near the house.","Cover your nose and mouth with a wet cloth.","Call your local emergency number to report fires."])],
+  guide:["Safety guidelines",list(["Natural disasters: earthquake, flood, typhoon, heat wave, cold wave","Social disasters: fire, power outage, gas leak, traffic accident","Daily life safety: first aid, food poisoning, water safety"])],
+  shelter:["Shelter information (sample)",tbl([["Harbor Community Center","0.6 km"],["Meridian Bay High School gym","1.2 km"],["Eastridge Civic Hall","2.8 km"]])],
+  firest:["Fire stations (sample)",tbl([["Harbor Fire Station","0.9 km"],["North Shore Fire Station","2.1 km"]])],
+  police:["Police stations (sample)",tbl([["Central Precinct","0.7 km"],["Eastridge Precinct","2.4 km"]])],
+  medical:["Emergency medical centers (sample)",tbl([["Meridian Bay General Hospital","1.5 km · 24h"],["Northside Urgent Care","3.0 km · 8–22h"]])],
+  visitor:["Visitor information",list(["Emergency number: call your local emergency line.","Tourist help desk: Harbor Station, main hall.","Free multilingual safety app: available in 4 languages."])],
+  map:["Facility information map","<p>A map of shelters, fire stations, police stations and hospitals would appear here. Connect a real map service to show live locations.</p>"],
+  location:["Location","<p>Showing information for <b>Harbor District, Meridian Bay</b>.</p>"],
+  links:["Useful links",list(["Weather service","Transit updates","Utility outage map"])],
+  notices:["Notices",list(["2026/11/28 · Winter preparedness week begins","2026/11/15 · New shelter opened in Eastridge"])],
+  archive:["Archive","<p>Past alerts and reports are kept for 12 months.</p>"],
+  help:["Help","<p>Use the top menu to switch language, browse alerts with the arrow, and open any quick menu item for nearby facilities.</p>"]
+};
+const dlg=$("dlg");
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-open]");if(!t)return;
+  e.preventDefault();const c=C[t.dataset.open];if(!c)return;
+  $("dTitle").textContent=c[0];$("dBody").innerHTML=c[1];
+  dlg.showModal();
+});
+$("dClose").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>
