@@ -32,8 +32,8 @@ button{font:inherit;cursor:pointer}
 
 header .top{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-top:18px}
 .pill{border:0;border-radius:999px;padding:8px 22px;font-weight:500;font-size:15px;color:#fff;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
-.p1{background:var(--pill-blue)}.p2{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.p3{background:var(--pill-navy)}.p4{background:#2f6fd6}
+.p2{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.p3{background:var(--pill-navy)}
 .lang{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;min-height:40px}
 .lang select{border:0;background:transparent;color:var(--ink);font:500 15px "Noto Sans",sans-serif;min-height:30px}
 .help{width:30px;height:30px;border-radius:50%;border:0;background:var(--pill-purple);color:#fff;font-weight:700}
@@ -110,10 +110,8 @@ dialog::backdrop{background:rgba(10,15,30,.55)}
 
 <header class="wrap">
   <div class="top">
-    <a class="pill p1" href="#" data-open="location">LOCATION</a>
     <a class="pill p2" href="#" data-open="links">USEFUL LINKS</a>
     <a class="pill p3" href="#" data-open="notices">NOTICES</a>
-    <a class="pill p4" href="#" data-open="archive">ARCHIVE</a>
     <label class="lang"><span class="sr" hidden>Language</span>
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       <select id="lang" aria-label="Select language"><option value="" disabled>SELECT LANGUAGE</option><option value="en" selected>English</option><option value="ko">한국어</option></select>
@@ -171,7 +169,6 @@ dialog::backdrop{background:rgba(10,15,30,.55)}
         <button class="q" type="button" data-open="shelter"><svg width="70" height="62" viewBox="0 0 70 62" fill="none" stroke-width="2.4" stroke-linecap="round"><ellipse cx="22" cy="44" rx="16" ry="7" fill="#c9d8f2" stroke="none"/><path d="M22 46s-9-10-9-17a9 9 0 0 1 18 0c0 7-9 17-9 17z" stroke="#24305e" fill="#fff"/><circle cx="22" cy="29" r="3" stroke="#24305e"/><path d="M48 26s-7-8-7-13a7 7 0 0 1 14 0c0 5-7 13-7 13z" stroke="#2a62c8" fill="#fff"/><circle cx="48" cy="13" r="2.4" stroke="#2a62c8"/><path d="M31 46h20a6 6 0 0 0 0-12h-3" stroke="#24305e"/></svg>Shelter<br>Information</button>
         <button class="q" type="button" data-open="firest"><svg width="70" height="62" viewBox="0 0 70 62" fill="none" stroke-width="2.4"><ellipse cx="35" cy="14" rx="10" ry="6" fill="#c9d8f2"/><rect x="12" y="18" width="46" height="34" rx="4" fill="#5d8be0" stroke="#24305e"/><path d="M12 32h46" stroke="#24305e"/><rect x="30" y="28" width="10" height="8" rx="1.5" fill="#fff" stroke="#24305e"/><path d="M27 18v-5h16v5" stroke="#24305e"/></svg>Fire Station<br>Information</button>
         <button class="q" type="button" data-open="police"><svg width="70" height="62" viewBox="0 0 70 62" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="46" cy="36" r="14" fill="#d9e2f1" stroke="none"/><circle cx="46" cy="22" r="15" fill="#fff" stroke="#24305e"/><path d="M42 18a4 4 0 1 1 5 4c-1 .5-1 1.5-1 3M46 29v.5" stroke="#24305e"/><path d="M16 26c-3 3-2 10 5 17s14 8 17 5l2-4-6-5-4 3c-3-1-7-5-8-8l3-4-5-6z" fill="#5d8be0" stroke="#24305e" stroke-linejoin="round"/></svg>Police Station<br>Information</button>
-        <button class="q" type="button" data-open="medical"><svg width="70" height="62" viewBox="0 0 70 62" fill="none" stroke-width="2.4"><rect x="40" y="22" width="14" height="34" rx="2" fill="#c9d8f2" stroke="none"/><rect x="20" y="16" width="26" height="40" rx="2" fill="#fff" stroke="#24305e"/><path d="M33 4v10M28 9h10" stroke="#2a62c8"/><path d="M26 24h4M36 24h4M26 32h4M36 32h4M26 40h4M36 40h4" stroke="#24305e"/><path d="M30 56v-8h6v8" stroke="#24305e"/></svg>Emergency<br>Medical Center</button>
       </div>
     </div>
     <button class="visit" type="button" data-open="visitor">
@@ -233,13 +230,10 @@ const C={
   shelter:["Shelter information (sample)",tbl([["Harbor Community Center","0.6 km"],["Meridian Bay High School gym","1.2 km"],["Eastridge Civic Hall","2.8 km"]])],
   firest:["Fire stations (sample)",tbl([["Harbor Fire Station","0.9 km"],["North Shore Fire Station","2.1 km"]])],
   police:["Police stations (sample)",tbl([["Central Precinct","0.7 km"],["Eastridge Precinct","2.4 km"]])],
-  medical:["Emergency medical centers (sample)",tbl([["Meridian Bay General Hospital","1.5 km · 24h"],["Northside Urgent Care","3.0 km · 8–22h"]])],
   visitor:["Visitor information",list(["Emergency number: call your local emergency line.","Tourist help desk: Harbor Station, main hall.","Free safety app: available in English and Korean."])],
   map:["Facility information map","<p>A map of shelters, fire stations, police stations and hospitals would appear here. Connect a real map service to show live locations.</p>"],
-  location:["Location","<p>Showing information for <b>Harbor District, Meridian Bay</b>.</p>"],
   links:["Useful links",list(["Weather service","Transit updates","Utility outage map"])],
   notices:["Notices",list(["2026/11/28 · Winter preparedness week begins","2026/11/15 · New shelter opened in Eastridge"])],
-  archive:["Archive","<p>Past alerts and reports are kept for 12 months.</p>"],
   help:["Help","<p>Use the top menu to switch language, browse alerts with the arrow, and open any quick menu item for nearby facilities.</p>"]
 };
 const dlg=$("dlg");
