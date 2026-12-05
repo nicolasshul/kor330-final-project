@@ -91,6 +91,12 @@ dialog::backdrop{background:rgba(10,15,30,.55)}
 .db ul{margin:0;padding-left:20px}.db li{margin:6px 0}
 .db table{width:100%;border-collapse:collapse}.db td{padding:8px 4px;border-bottom:1px solid var(--line)}.db td:last-child{text-align:right;white-space:nowrap}
 
+.links{display:grid;gap:10px}
+.lk{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;text-decoration:none;transition:background .15s}
+.lk:hover{background:var(--strip)}
+.lt{font-weight:700;font-size:17px;color:light-dark(#1c2a5a,#cfdcff)}
+.ld{font-size:15px;color:var(--muted)}
+.lh{font-size:13px;color:var(--blue);font-weight:500}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.qgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
   .tips{grid-template-columns:minmax(0,1fr)}.tip{min-height:72px;text-align:left}
@@ -222,6 +228,8 @@ $("lang").addEventListener("change",e=>setLang(e.target.value==="ko"));
 show();
 
 const list=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+const host=u=>new URL(u).hostname.replace(/^www\./,"");
+const links=a=>'<div class="links">'+a.map(([t,d,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener noreferrer"><span class="lt">${t}</span><span class="ld">${d}</span><span class="lh">${host(u)} ↗</span></a>`).join("")+"</div>";
 const tbl=r=>"<table>"+r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")+"</table>";
 const C={
   forecast:["Harbor District forecast",tbl([["Tonight","Rain, 5°C"],["Thursday","Cloudy, 9°C"],["Friday","Sunny, 11°C"],["Saturday","Showers, 7°C"]])],
@@ -233,7 +241,12 @@ const C={
   police:["Police stations (sample)",tbl([["Central Precinct","0.7 km"],["Eastridge Precinct","2.4 km"]])],
   visitor:["Visitor information",list(["Emergency number: call your local emergency line.","Tourist help desk: Harbor Station, main hall.","Free safety app: available in English and Korean."])],
   map:["Facility information map","<p>A map of shelters, fire stations, police stations and hospitals would appear here. Connect a real map service to show live locations.</p>"],
-  links:["Useful links",list(["Weather service","Transit updates","Utility outage map"])],
+  links:["Useful links",links([
+    ["Safe Korea (official site)","","https://eng.safekorea.go.kr/safekorea-eng/main/main.do"],
+    ["How to Survive an Apocalypse","","https://www.wikihow.com/Survive-an-Apocalypse"],
+    ["Center For Disease Control - Preparedness 101: Zombie Apocalypse","","https://web.archive.org/web/20110520205532/http://emergency.cdc.gov:80/socialmedia/zombies_blog.asp"],
+    ["Korean Train Schedule","","https://www.koreatrains.com/"]
+  ])],
   notices:["Notices",list(["2026/11/28 · Winter preparedness week begins","2026/11/15 · New shelter opened in Eastridge"])],
   help:["Help","<p>Use the top menu to switch language, browse alerts with the arrow, and open any quick menu item for nearby facilities.</p>"]
 };
