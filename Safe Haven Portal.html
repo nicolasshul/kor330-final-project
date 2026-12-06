@@ -222,6 +222,11 @@ document.addEventListener("click",e=>{
   $("dTitle").textContent=c[0];$("dBody").innerHTML=c[1];
   dlg.showModal();
 });
+/* Links like "Safe Haven Portal.html#map" (from the missing people page) open that pop-up */
+const fromHash=location.hash.slice(1);
+if(["map","guide","virus","links","help"].includes(fromHash)&&C[fromHash]){
+  $("dTitle").textContent=C[fromHash][0];$("dBody").innerHTML=C[fromHash][1];dlg.showModal();
+}
 $("dClose").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 }

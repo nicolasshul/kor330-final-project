@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#0f1424);--ink:light-dark(#1d2433,#e8ecf6);--muted:light-dark(#5b6478,#a7b0c4);
   --line:light-dark(#e3e7ef,#262e45);--strip:light-dark(#eef1f6,#161c30);
-  --blue:#2a62c8;--navy:#24305e;--card:light-dark(#f5f8fd,#161d33);--ph:light-dark(#dfe6f2,#222b45);--red:#c8323a}
+  --blue:#2a62c8;--navy:#24305e;--pill-purple:#5b3fb4;--card:light-dark(#f5f8fd,#161d33);--ph:light-dark(#dfe6f2,#222b45);--red:#c8323a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
@@ -18,11 +18,14 @@ a{color:inherit}
 :focus-visible{outline:3px solid #f5b400;outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
 
-.strip{background:var(--strip);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
-.strip .wrap{display:flex;gap:10px;align-items:center;min-height:40px}
-.strip svg{flex:none}
-
-header .main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:30px 0}
+button{font:inherit;cursor:pointer}
+header .top{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-top:18px}
+.pill{border:0;border-radius:999px;padding:8px 22px;font-weight:500;font-size:15px;color:#fff;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.p2{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.lang{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;min-height:40px}
+.lang select{border:0;background:transparent;color:var(--ink);font:500 15px "Noto Sans",sans-serif;min-height:30px}
+.help{width:30px;height:30px;border-radius:50%;border:0;background:var(--pill-purple);color:#fff;font-weight:700;display:inline-grid;place-items:center;text-decoration:none}
+header .main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 30px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:28px;letter-spacing:-.3px}
 nav ul{display:flex;flex-wrap:wrap;gap:6px 34px;list-style:none;margin:0;padding:0}
 nav a{text-decoration:none;font-weight:800;font-size:clamp(15px,1.5vw,19px);padding:6px 0;border-bottom:3px solid transparent}
@@ -53,32 +56,36 @@ dd{margin:0;font-weight:500}
 .loc time{display:block;font-size:13px;color:var(--muted);font-weight:400}
 .note{margin-top:28px;font-size:14px;color:var(--muted)}
 
-footer{background:#2a2f3b;color:#c9cfdb;font-size:14px}
-footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer{background:#2a2f3b;color:#c9cfdb;font-size:16px}
+footer .wrap{padding-block:20px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
 footer b{color:#fff}
 
 @media(max-width:600px){
-  .logo{font-size:22px}
+  .logo{font-size:22px}header .top{justify-content:flex-start}
+  .pill{padding:6px 14px;font-size:14px}
 }
 </style>
 </head>
 <body>
 
-<div class="strip"><div class="wrap">
-  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#2a62c8" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="#2a62c8" stroke-width="2.4" stroke-linecap="round"/></svg>
-  <span>Demo website for the fictional city of Meridian Bay. Not an official government service.</span>
-</div></div>
-
 <header class="wrap">
+  <div class="top">
+    <a class="pill p2 home" href="index.html" data-hash="#links">USEFUL LINKS</a>
+    <label class="lang"><span class="sr" hidden>Language</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <select id="lang" aria-label="Select language"><option value="" disabled>SELECT LANGUAGE</option><option value="en" selected>English</option><option value="ko">한국어</option></select>
+      <a class="help home" href="index.html" data-hash="#help" aria-label="Help">?</a>
+    </label>
+  </div>
   <div class="main">
     <a class="logo home" href="index.html">
-      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 39 9v12c0 11-7.5 17.5-17 20C12.5 38.5 5 32 5 21V9z" fill="#2a62c8"/><path d="M22 3 39 9v12c0 11-7.5 17.5-17 20z" fill="#24305e"/><path d="M14 22l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      SAFE HAVEN
+      <img src="korea.png" alt="" width="44" height="44">
+      SAFE KOREA
     </a>
     <nav aria-label="Main"><ul>
-      <li><a class="home" href="index.html">MAP OF KOREA</a></li>
-      <li><a class="home" href="index.html">SAFETY GUIDELINES</a></li>
-      <li><a class="home" href="index.html" data-hash="#weather">ABOUT THE VIRUS</a></li>
+      <li><a class="home" href="index.html" data-hash="#map">MAP OF KOREA</a></li>
+      <li><a class="home" href="index.html" data-hash="#guide">SAFETY GUIDELINES</a></li>
+      <li><a class="home" href="index.html" data-hash="#virus">ABOUT THE VIRUS</a></li>
       <li><a href="missing-people.html" aria-current="page">MISSING PEOPLE</a></li>
     </ul></nav>
   </div>
@@ -87,20 +94,19 @@ footer b{color:#fff}
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>MISSING PEOPLE</h1>
-      <p>People reported missing since the outbreak began. If you have seen anyone below, go to the nearest secured location and report it.</p>
+      <h1 id="title">MISSING PEOPLE</h1>
+      <p id="intro">People reported missing since the outbreak began. If you have seen anyone below, go to the nearest secured location and report it.</p>
     </div>
   </div>
 </section>
 
 <main class="list wrap">
   <div class="grid" id="grid"></div>
-  <p class="note">Names, photos and details on this page are fictional placeholders.</p>
+  <p class="note"></p>
 </main>
 
 <footer><div class="wrap">
-  <div><b>SAFE HAVEN</b> · Meridian Bay Office of Emergency Management (fictional)</div>
-  <div>All alerts, weather and facility data on this page are sample content.</div>
+  <div>  KOR 330 Final Project - Nicolas Shulga, Noah Lee</div>
 </div></footer>
 
 <script>
@@ -128,21 +134,33 @@ const sil='<svg class="sil" viewBox="0 0 100 110" aria-hidden="true"><circle cx=
 function card(p){
   const photo=p.photo
     ?`<img src="${esc(p.photo)}" alt="Photo of ${esc(p.name)}">`
-    :`${sil}<span class="lbl">Photo coming soon</span>`;
+    :`${sil}<span class="lbl">${T.photo}</span>`;
   return `<article class="card">
     <div class="photo">${photo}</div>
     <div class="body">
       <h2>${esc(p.name)}<span>${esc(p.ko)}</span></h2>
       <dl>
-        <dt>Age</dt><dd>${esc(p.age)}</dd>
-        <dt>Occupation</dt><dd>${esc(p.job)}</dd>
-        <div class="loc"><dt>Last known location</dt><dd>${esc(p.place)}<time>Last seen ${esc(p.seen)}</time></dd></div>
+        <dt>${T.age}</dt><dd>${esc(p.age)}</dd>
+        <dt>${T.job}</dt><dd>${esc(p.job)}</dd>
+        <div class="loc"><dt>${T.place}</dt><dd>${esc(p.place)}<time>${T.seen} ${esc(p.seen)}</time></dd></div>
       </dl>
     </div>
   </article>`;
 }
 
-$("grid").innerHTML=people.map(card).join("");
+/* Language menu: switches this page's headings and labels */
+const intro=$("intro").textContent;
+const L={
+  en:{title:"MISSING PEOPLE",intro,age:"Age",job:"Occupation",place:"Last known location",seen:"Last seen",photo:"Photo coming soon"},
+  ko:{title:"실종자 명단",intro:"발병 이후 실종 신고된 사람들입니다. 아래 사람을 목격하셨다면 가장 가까운 안전 구역으로 가서 신고해 주십시오.",age:"나이",job:"직업",place:"마지막 목격 장소",seen:"마지막 목격",photo:"사진 준비 중"}
+};
+let T=L.en;
+function render(){
+  $("title").textContent=T.title;$("intro").textContent=T.intro;
+  $("grid").innerHTML=people.map(card).join("");
+}
+$("lang").addEventListener("change",e=>{T=L[e.target.value]||L.en;document.documentElement.lang=e.target.value||"en";render()});
+render();
 
 /* On your computer the home page is "Safe Haven Portal.html"; online it is index.html */
 if(location.protocol==="file:"){
