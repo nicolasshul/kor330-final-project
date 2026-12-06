@@ -148,7 +148,7 @@ function card(p){
   </article>`;
 }
 
-/* Language menu: switches this page's headings and labels */
+
 const intro=$("intro").textContent;
 const L={
   en:{title:"MISSING PEOPLE",intro,age:"Age",job:"Occupation",place:"Last known location",seen:"Last seen",photo:"Photo coming soon"},
@@ -162,7 +162,7 @@ function render(){
 $("lang").addEventListener("change",e=>{T=L[e.target.value]||L.en;document.documentElement.lang=e.target.value||"en";render()});
 render();
 
-/* On your computer the home page is "Safe Haven Portal.html"; online it is index.html */
+
 if(location.protocol==="file:"){
   for(const l of document.querySelectorAll("a.home")) l.href="Safe Haven Portal.html"+(l.dataset.hash||"");
 }else{
