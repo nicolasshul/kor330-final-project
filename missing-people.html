@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>Missing People · Safe Haven</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
@@ -162,12 +163,7 @@ function render(){
 $("lang").addEventListener("change",e=>{T=L[e.target.value]||L.en;document.documentElement.lang=e.target.value||"en";render()});
 render();
 
-/* On your computer the home page is "Safe Haven Portal.html"; online it is index.html */
-if(location.protocol==="file:"){
-  for(const l of document.querySelectorAll("a.home")) l.href="Safe Haven Portal.html"+(l.dataset.hash||"");
-}else{
-  for(const l of document.querySelectorAll("a.home[data-hash]")) l.href="index.html"+l.dataset.hash;
-}
+for(const l of document.querySelectorAll("a.home[data-hash]")) l.href="index.html"+l.dataset.hash;
 }
 </script>
 </body>
