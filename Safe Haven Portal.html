@@ -50,6 +50,7 @@ nav a:hover{border-color:var(--blue)}
 .place{display:flex;align-items:center;gap:14px;font-size:clamp(26px,3vw,40px);font-weight:500}
 .more{background:#121a33;color:#fff;border:0;border-radius:999px;font-size:14px;padding:4px 14px;min-height:30px}
 .temp{display:flex;align-items:center;gap:16px;font-size:clamp(44px,5vw,64px);font-weight:500;line-height:1}
+.sev{color:#ffd84d}
 .wicon{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .alert time{display:block;font-size:19px}
 .alert p{margin:6px 0 0;font-size:clamp(16px,1.5vw,19px);line-height:1.6;text-align:justify}
@@ -133,7 +134,7 @@ dialog::backdrop{background:rgba(10,15,30,.55)}
   <div class="panel wx" id="general">
     <div class="ph"><h2>GENERAL ALERT</h2></div>
     <div class="now">
-      <div class="temp"><span>SEVERE</span>
+      <div class="temp"><span class = "sev">SEVERE</span>
         <span class="wicon" aria-label="Warning"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#2a62c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4 31 29H3z"/><path d="M17 13v8M17 25v.5"/></svg></span>
       </div>
     </div>
