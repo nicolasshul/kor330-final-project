@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing People · Safe Haven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1424);--ink:light-dark(#1d2433,#e8ecf6);--muted:light-dark(#5b6478,#a7b0c4);
+  --line:light-dark(#e3e7ef,#262e45);--strip:light-dark(#eef1f6,#161c30);
+  --blue:#2a62c8;--navy:#24305e;--card:light-dark(#f5f8fd,#161d33);--ph:light-dark(#dfe6f2,#222b45);--red:#c8323a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+
+.strip{background:var(--strip);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.strip .wrap{display:flex;gap:10px;align-items:center;min-height:40px}
+.strip svg{flex:none}
+
+header .main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:30px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:28px;letter-spacing:-.3px}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 34px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:800;font-size:clamp(15px,1.5vw,19px);padding:6px 0;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current=page]{border-color:var(--blue)}
+nav a[aria-current=page]{color:var(--blue)}
+
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{padding-block:clamp(32px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.hero h1{margin:0;font-size:clamp(32px,4vw,48px);font-weight:700;line-height:1.05}
+.hero h1 span{display:block;font:700 clamp(18px,2vw,22px) "Noto Sans KR",sans-serif;opacity:.75;margin-top:8px}
+.hero p{margin:14px 0 0;max-width:60ch;font-size:17px;opacity:.9}
+.tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding-top:22px;border-top:1px dashed rgba(255,255,255,.35)}
+.tools input{font:16px "Noto Sans",sans-serif;min-height:46px;border-radius:999px;border:0;padding:0 20px;background:#fff;color:#1d2433}
+.tools input{flex:1 1 260px}
+
+.list{padding-block:clamp(28px,4vw,56px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.photo{position:relative;aspect-ratio:4/5;background:var(--ph);display:grid;place-items:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .sil{width:46%;height:auto;opacity:.55}
+.photo .lbl{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--muted)}
+.tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:6px}
+.body{padding:16px 18px 20px}
+.body h2{margin:0;font-size:20px;line-height:1.2}
+.body h2 span{display:block;font:500 16px "Noto Sans KR",sans-serif;color:var(--muted);margin-top:2px}
+dl{margin:14px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:500}
+.loc{grid-column:1/-1;margin-top:8px;padding:10px 12px;border-radius:10px;background:light-dark(#e6eefb,#1d2848);border-left:4px solid var(--blue)}
+.loc dt{font-size:13px;margin-bottom:2px}
+.loc time{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+.note{margin-top:28px;font-size:14px;color:var(--muted)}
+
+footer{background:#2a2f3b;color:#c9cfdb;font-size:14px}
+footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer b{color:#fff}
+
+@media(max-width:600px){
+  .logo{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#2a62c8" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="#2a62c8" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <span>Demo website for the fictional city of Meridian Bay. Not an official government service.</span>
+</div></div>
+
+<header class="wrap">
+  <div class="main">
+    <a class="logo home" href="index.html">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 39 9v12c0 11-7.5 17.5-17 20C12.5 38.5 5 32 5 21V9z" fill="#2a62c8"/><path d="M22 3 39 9v12c0 11-7.5 17.5-17 20z" fill="#24305e"/><path d="M14 22l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SAFE HAVEN
+    </a>
+    <nav aria-label="Main"><ul>
+      <li><a class="home" href="index.html">MAP OF KOREA</a></li>
+      <li><a class="home" href="index.html">SAFETY GUIDELINES</a></li>
+      <li><a class="home" href="index.html" data-hash="#weather">ABOUT THE VIRUS</a></li>
+      <li><a href="missing-people.html" aria-current="page">MISSING PEOPLE</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>MISSING PEOPLE</h1>
+      <p>People reported missing since the outbreak began. If you have seen anyone below, go to the nearest secured location and report it.</p>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search by name, occupation or place" aria-label="Search missing people">
+    </div>
+  </div>
+</section>
+
+<main class="list wrap">
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No one matches that search.</p>
+  <p class="note">Names, photos and details on this page are fictional placeholders.</p>
+</main>
+
+<footer><div class="wrap">
+  <div><b>SAFE HAVEN</b> · Meridian Bay Office of Emergency Management (fictional)</div>
+  <div>All alerts, weather and facility data on this page are sample content.</div>
+</div></footer>
+
+<script>
+{
+const people=[
+  {name:"Suh Seok-woo",ko:"",age:36,job:"Fund manager",place:"Daegu Station",area:"",seen:"2016/05/24 7:30",photo:"https://static0.srcdn.com/wordpress/wp-content/uploads/2025/01/train-to-busan-gong-yoo-seok-woo.jpg?q=49&fit=contain&w=750&h=422&dpr=2"},
+  {name:"Yoon Sang-hwa",ko:"",age:45,job:"Martial arts gym instructor",place:"On train between Daejong and Daegu Stations",area:"",seen:"2016/05/24 06:45",photo:"https://m.media-amazon.com/images/M/MV5BZTI5YjE3ZWQtMWU3Yi00ZmY5LTg5NDktZDAyZDk5MmQ2MGNhXkEyXkFqcGc@._V1_.jpg"},
+  {name:"Yong-suk",ko:"",age:51,job:"COO of Stallion Express",place:"Daegu Station",area:"",seen:"2016/05/24 07:25",photo:"https://static.wikia.nocookie.net/villains/images/e/e4/Yong-suk.jpg/revision/latest?cb=20241023030911"},
+  {name:"Yong-guk",ko:"",age:17,job:"Highschool baseball player",place:"Daegu Station, with Jin-hee",area:"",seen:"2016/05/24 07:15",photo:"https://static.wikia.nocookie.net/the-dead-meat/images/4/40/Yong-guk.png/revision/latest?cb=20230101034131"},
+  {name:"Jin-hee",ko:"",age:18,job:"Highschool cheerleader",place:"Daegu Station, with Yong-guk",area:"",seen:"2016/05/24 07:15",photo:"https://static.wikia.nocookie.net/train-to-busan/images/e/ea/Jin-hee.jpg/revision/latest?cb=20221129235831"},
+  {name:"In-gil",ko:"",age:61,job:"Retired",place:"On train between Daejong and Daegu Stations",area:"",seen:"2016/05/24 06:50",photo:"https://static.wikia.nocookie.net/train-to-busan/images/0/01/In-gil.jpg/revision/latest?cb=20201107203725"},
+  {name:"Name Unknown",ko:"",age:38,job:"Homeless",place:"Daegu Station",area:"",seen:"2016/05/24 07:20",photo:"https://static.tvtropes.org/pmwiki/pub/images/homelessman.jpeg"},
+  {name:"Kim Dong-hyun",ko:"",age:45,job:"Train conductor",place:"Daegu Station",area:"",seen:"2016/05/24 07:25",photo:"https://static.wikia.nocookie.net/the-dead-meat/images/4/41/KTX_Captain.jpg/revision/latest?cb=20210604232350"},
+  {name:"Ki-chul",ko:"",age:44,job:"Train attendant",place:"Daegu Station",area:"",seen:"2016/05/24 07:10",photo:"https://static.wikia.nocookie.net/villains/images/b/bc/Kichul.png/revision/latest?cb=20230814204144"},
+  {name:"Min-ji",ko:"",age:24,job:"Train attendant",place:"On train between Seoul and Cheonan-Asan Stations",area:"",seen:"2016/05/24 06:00",photo:"https://static.wikia.nocookie.net/train-to-busan/images/a/a0/Min-ji_Welcome.png/revision/latest?cb=20220903213442"},
+  {name:"Assistant Manager Kim",ko:"",age:28,job:"Fund manager assistant",place:"Unknown",area:"",seen:"2016/05/24 07:00",photo:"https://i.namu.wiki/i/O5uP70DT-EMSvfs686oxkApxrJrQphakRht74n8FnC3KPnppGoGe82S8_OrnXsqLMQw_t823QzYvLO4ftZ4uqA.webp"},
+  {name:"Mrs. Woo",ko:"",age:72,job:"Retired",place:"Somewhere in Seoul",area:"",seen:"2016/05/24 06:20",photo:"https://static.wikia.nocookie.net/train-to-busan/images/e/e9/Seok_woo_mother.JPG/revision/latest?cb=20201107203032"}
+];
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sil='<svg class="sil" viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="22" fill="currentColor"/><path d="M8 110c0-26 19-42 42-42s42 16 42 42z" fill="currentColor"/></svg>';
+
+
+function card(p){
+  const photo=p.photo
+    ?`<img src="${esc(p.photo)}" alt="Photo of ${esc(p.name)}">`
+    :`${sil}<span class="lbl">Photo coming soon</span>`;
+  return `<article class="card">
+    <div class="photo">${photo}<span class="tag">MISSING</span></div>
+    <div class="body">
+      <h2>${esc(p.name)}<span>${esc(p.ko)}</span></h2>
+      <dl>
+        <dt>Age</dt><dd>${esc(p.age)}</dd>
+        <dt>Occupation</dt><dd>${esc(p.job)}</dd>
+        <div class="loc"><dt>Last known location</dt><dd>${esc(p.place)}<time>Last seen ${esc(p.seen)}</time></dd></div>
+      </dl>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const shown=people.filter(p=>(!q||[p.name,p.ko,p.job,p.place,p.area].join(" ").toLowerCase().includes(q)));
+  $("grid").innerHTML=shown.map(card).join("");
+  $("empty").hidden=shown.length>0;
+}
+$("q").addEventListener("input",render);
+render();
+
+/* On your computer the home page is "Safe Haven Portal.html"; online it is index.html */
+if(location.protocol==="file:"){
+  for(const l of document.querySelectorAll("a.home")) l.href="Safe Haven Portal.html"+(l.dataset.hash||"");
+}else{
+  for(const l of document.querySelectorAll("a.home[data-hash]")) l.href="index.html"+l.dataset.hash;
+}
+}
+</script>
+</body>
+</html>
