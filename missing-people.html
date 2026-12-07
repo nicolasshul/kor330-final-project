@@ -155,7 +155,6 @@ function card(p){
 const intro=$("intro").textContent;
 const L={
   en:{title:"MISSING PEOPLE",intro,age:"Age",job:"Occupation",place:"Last known location",seen:"Last seen",photo:"Photo coming soon"},
-  ko:{title:"실종자 명단",intro:"발병 이후 실종 신고된 사람들입니다. 아래 사람을 목격하셨다면 가장 가까운 안전 구역으로 가서 신고해 주십시오.",age:"나이",job:"직업",place:"마지막 목격 장소",seen:"마지막 목격",photo:"사진 준비 중"}
 };
 let T=L.en;
 function render(){
@@ -168,7 +167,7 @@ function render(){
     });
   }
 }
-$("lang").addEventListener("change",e=>{T=L[e.target.value]||L.en;document.documentElement.lang=e.target.value||"en";render()});
+// $("lang").addEventListener("change",e=>{T=L[e.target.value]||L.en;document.documentElement.lang=e.target.value||"en";render()});
 render();
 
 for(const l of document.querySelectorAll("a.home[data-hash]")) l.href="index.html"+l.dataset.hash;

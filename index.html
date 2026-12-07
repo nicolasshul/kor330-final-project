@@ -189,8 +189,8 @@ function show(){
 }
 dots.addEventListener("click",e=>{const k=[...dots.children].indexOf(e.target);if(k>-1){i=k;show()}});
 $("next").addEventListener("click",()=>{i=(i+1)%alerts.length;show()});
-function setLang(k){ko=k;$("lang").value=ko?"ko":"en";document.documentElement.lang=ko?"ko":"en";show()}
-$("lang").addEventListener("change",e=>setLang(e.target.value==="ko"));
+// function setLang(k){ko=k;$("lang").value=ko?"ko":"en";document.documentElement.lang=ko?"ko":"en";show()}
+// $("lang").addEventListener("change",e=>setLang(e.target.value==="ko"));
 show();
 
 const list=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
